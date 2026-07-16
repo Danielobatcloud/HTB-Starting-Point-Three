@@ -1,0 +1,10 @@
+aws configure
+AWS Access Key ID [****************a]: a
+AWS Secret Access Key [****************a]: a
+Default region name [a]: a
+Default output format [a]: a
+
+aws s3 ls --endpoint-url=http://s3.thetoppers.htb s3://thetoppers.htb
+                           PRE images/
+2026-07-08 09:35:24          0 .htaccess
+2026-07-08 09:35:25      11952 index.php

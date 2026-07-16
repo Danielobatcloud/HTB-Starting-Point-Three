@@ -1,0 +1,61 @@
+Penetration Testing Report
+Hack The Box – Starting Point: Three
+
+Tester: Daniel Obatuyise
+Assessment Type: Web Application Penetration Test
+Target: HTB Starting Point – Three
+Date: July 2026
+
+Executive Summary
+
+A penetration test was conducted against the Hack The Box – Three machine to identify security weaknesses within the target web application and cloud infrastructure. The assessment revealed an exposed Amazon S3 bucket with insecure permissions that allowed unauthorized access to sensitive files. Misconfigured cloud storage can lead to data disclosure, credential exposure, and potential compromise of hosted services.
+
+Overall Risk Rating: High
+
+Findings
+1. Publicly Accessible Amazon S3 Bucket
+
+Severity: High
+
+Description
+
+The assessment identified an Amazon S3 bucket with overly permissive access controls. The bucket contents were accessible without authentication, exposing sensitive files that could aid an attacker in further compromising the environment.
+
+Impact
+Unauthorized access to stored files
+Information disclosure
+Exposure of sensitive configuration data
+Increased risk of further attacks
+Remediation
+Apply the principle of least privilege to S3 bucket permissions.
+Disable public read/write access unless explicitly required.
+Enable AWS Block Public Access.
+Regularly audit bucket permissions and access logs.
+Store sensitive information using proper encryption and access controls.
+2. Sensitive Information Disclosure
+
+Severity: Medium
+
+Description
+
+Files stored within the exposed S3 bucket contained information that could be leveraged during further enumeration and exploitation.
+
+Impact
+Information leakage
+Easier reconnaissance for attackers
+Increased attack surface
+Remediation
+Remove sensitive files from publicly accessible storage.
+Store secrets using secure secret-management solutions.
+Review uploaded content before publication.
+Tools Used
+Nmap
+Gobuster
+AWS CLI
+cURL
+Kali Linux
+Conclusion
+
+The assessment identified a cloud storage misconfiguration that exposed sensitive resources to unauthorized users. Properly securing Amazon S3 buckets, restricting public access, and implementing regular cloud security audits would significantly reduce the risk of data exposure and unauthorized access.
+
+Disclaimer: This assessment was performed within the authorized Hack The Box training environment for educational purposes only.
